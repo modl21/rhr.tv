@@ -23,8 +23,9 @@ const LINKS = {
 };
 
 function HeroSection() {
+  const streakPausedAt = new Date('2026-08-03T00:00:00Z');
   const weeks = Math.floor(
-    (Date.now() - new Date('2018-08-27').getTime()) / (7 * 24 * 60 * 60 * 1000)
+    (streakPausedAt.getTime() - new Date('2018-08-27T00:00:00Z').getTime()) / (7 * 24 * 60 * 60 * 1000)
   );
   const years = (weeks / 52.1775).toFixed(1);
 
@@ -77,15 +78,17 @@ function HeroSection() {
         </p>
 
         {/* Streak badge */}
-        <div className="animate-fade-in-up animation-delay-400 mb-10 inline-flex items-center gap-2 rounded-none border border-[hsl(var(--accent))]/50 bg-card/60 px-3.5 py-1.5 text-xs tracking-wide text-[hsl(var(--accent))] backdrop-blur">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[hsl(var(--accent))] opacity-60" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[hsl(var(--accent))]" />
-          </span>
-          <div className="flex flex-col items-center leading-tight">
-            <span><span className="font-bold tabular-nums">{weeks}</span> weeks in a row</span>
-            <span className="text-[10px] text-[hsl(var(--accent))]/70"><span className="font-bold tabular-nums">{years}</span> years</span>
+        <div className="animate-fade-in-up animation-delay-400 mb-10 flex flex-col items-center gap-2">
+          <div className="inline-flex items-center gap-2 rounded-none border border-[hsl(var(--accent))]/50 bg-card/60 px-3.5 py-1.5 text-xs tracking-wide text-[hsl(var(--accent))] backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60" />
+            <div className="flex flex-col items-center leading-tight">
+              <span><span className="font-bold tabular-nums">{weeks}</span> weeks in a row</span>
+              <span className="text-[10px] text-[hsl(var(--accent))]/70"><span className="font-bold tabular-nums">{years}</span> years</span>
+            </div>
           </div>
+          <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70">
+            Podcast paused indefinitely as of Aug 3 2026
+          </p>
         </div>
 
         {/* Primary actions */}
