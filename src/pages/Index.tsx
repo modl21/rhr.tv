@@ -14,8 +14,8 @@ import { BetTracker } from '@/components/BetTracker';
 const LINKS = {
   podcast: 'https://www.fountain.fm/show/VDaMppQRUBZioj2XkaLn',
   nostrFeed: 'https://primal.net/rhr',
-  odellNostr: 'https://primal.net/odell',
-  martyNostr: 'https://primal.net/marty',
+  odellNostr: 'https://x.com/odellxyz',
+  martyNostr: 'https://x.com/martybent',
   stream: 'https://rhr.tv/stream',
   twitch: 'https://www.twitch.tv/rabbitholerecap',
   youtube: 'https://www.youtube.com/@TFTC/',
