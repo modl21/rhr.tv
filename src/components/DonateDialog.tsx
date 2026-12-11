@@ -303,6 +303,7 @@ export function DonateDialog({ children, className }: DonateDialogProps) {
 
           const zapRequest = nip57.makeZapRequest({
             profile: RECIPIENT_PUBKEY,
+            event: null,
             amount: amountMsats,
             relays,
             comment: trimmedMemo ?? '',

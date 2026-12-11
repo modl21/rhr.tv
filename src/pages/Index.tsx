@@ -4,20 +4,17 @@ import {
   Bitcoin,
   Radio,
   Video,
-  MonitorPlay,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DonateDialog } from '@/components/DonateDialog';
 import { TopSupporters } from '@/components/TopSupporters';
-import { BetTracker } from '@/components/BetTracker';
 
 const LINKS = {
   podcast: 'https://www.fountain.fm/show/VDaMppQRUBZioj2XkaLn',
   nostrFeed: 'https://primal.net/rhr',
-  odellNostr: 'https://x.com/odellxyz',
-  martyNostr: 'https://x.com/martybent',
+  thomasX: 'https://x.com/tpacchia',
+  martyX: 'https://x.com/martybent',
   stream: 'https://rhr.tv/stream',
-  twitch: 'https://www.twitch.tv/rabbitholerecap',
   youtube: 'https://www.youtube.com/@TFTC/',
   logo: '/rhrb.webp',
 };
@@ -31,7 +28,7 @@ function HeroSection() {
 
   return (
     <section className="relative flex flex-col items-center justify-center px-6 py-20 sm:py-28 lg:py-32">
-      <div className="relative z-10 flex max-w-2xl flex-col items-center text-center">
+      <div className="relative z-10 flex w-full max-w-2xl flex-col items-center text-center">
         {/* Small label */}
         <div className="animate-fade-in-up mb-10 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.25em] text-muted-foreground/70">
           <span className="h-px w-8 bg-border" />
@@ -58,16 +55,16 @@ function HeroSection() {
         <p className="animate-fade-in-up animation-delay-300 mb-8 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
           Bitcoin &amp; freedom tech, weekly. Hosted by{' '}
           <a
-            href={LINKS.odellNostr}
+            href={LINKS.thomasX}
             target="_blank"
             rel="noopener noreferrer"
             className="text-foreground underline decoration-border decoration-1 underline-offset-4 transition-colors hover:decoration-foreground"
           >
-            ODELL
+            Thomas Paccia
           </a>{' '}
           &amp;{' '}
           <a
-            href={LINKS.martyNostr}
+            href={LINKS.martyX}
             target="_blank"
             rel="noopener noreferrer"
             className="text-foreground underline decoration-border decoration-1 underline-offset-4 transition-colors hover:decoration-foreground"
@@ -78,17 +75,12 @@ function HeroSection() {
         </p>
 
         {/* Streak badge */}
-        <div className="animate-fade-in-up animation-delay-400 mb-10 flex flex-col items-center gap-2">
-          <div className="inline-flex items-center gap-2 rounded-none border border-[hsl(var(--accent))]/50 bg-card/60 px-3.5 py-1.5 text-xs tracking-wide text-[hsl(var(--accent))] backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60" />
-            <div className="flex flex-col items-center leading-tight">
-              <span><span className="font-bold tabular-nums">{weeks}</span> weeks in a row</span>
-              <span className="text-[10px] text-[hsl(var(--accent))]/70"><span className="font-bold tabular-nums">{years}</span> years</span>
-            </div>
+        <div className="animate-fade-in-up animation-delay-400 mb-10 inline-flex items-center gap-2 rounded-none border border-[hsl(var(--accent))]/50 bg-card/60 px-3.5 py-1.5 text-xs tracking-wide text-[hsl(var(--accent))] backdrop-blur">
+          <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60" />
+          <div className="flex flex-col items-center leading-tight">
+            <span><span className="font-bold tabular-nums">{weeks}</span> weeks in a row</span>
+            <span className="text-[10px] text-[hsl(var(--accent))]/70"><span className="font-bold tabular-nums">{years}</span> years</span>
           </div>
-          <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70">
-            Podcast paused indefinitely as of Aug 3 2026
-          </p>
         </div>
 
         {/* Primary actions */}
@@ -115,7 +107,7 @@ function HeroSection() {
         </div>
 
         {/* Top supporters */}
-        <div className="animate-fade-in-up animation-delay-500 mb-10">
+        <div className="animate-fade-in-up animation-delay-500 mb-10 w-full">
           <TopSupporters />
         </div>
 
@@ -128,7 +120,6 @@ function HeroSection() {
 function QuickLinks() {
   const links = [
     { label: 'Nostr', href: LINKS.nostrFeed, icon: Radio, gold: true },
-    { label: 'Twitch', href: LINKS.twitch, icon: MonitorPlay },
     { label: 'YouTube', href: LINKS.youtube, icon: Video },
   ];
 
@@ -192,14 +183,6 @@ function Footer() {
             Nostr
           </a>
           <a
-            href={LINKS.twitch}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
-          >
-            Twitch
-          </a>
-          <a
             href={LINKS.youtube}
             target="_blank"
             rel="noopener noreferrer"
@@ -233,22 +216,20 @@ function Footer() {
 const Index = () => {
   useSeoMeta({
     title: 'RHR — Rabbit Hole Recap',
-    description: 'This Week in Bitcoin and Freedom Tech with ODELL and Marty Bent.',
+    description: 'This Week in Bitcoin and Freedom Tech with Thomas Paccia and Marty Bent.',
     ogTitle: 'RHR — Rabbit Hole Recap',
-    ogDescription: 'This Week in Bitcoin and Freedom Tech with ODELL and Marty Bent.',
+    ogDescription: 'This Week in Bitcoin and Freedom Tech with Thomas Paccia and Marty Bent.',
     ogImage: 'https://rhr.tv/rhrb.webp',
     ogType: 'website',
     twitterCard: 'summary_large_image',
     twitterTitle: 'RHR — Rabbit Hole Recap',
-    twitterDescription: 'This Week in Bitcoin and Freedom Tech with ODELL and Marty Bent.',
+    twitterDescription: 'This Week in Bitcoin and Freedom Tech with Thomas Paccia and Marty Bent.',
     twitterImage: 'https://rhr.tv/rhrb.webp',
   });
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <HeroSection />
-      <div className="mx-auto h-px w-full max-w-3xl hairline" />
-      <BetTracker />
       <Footer />
     </div>
   );
