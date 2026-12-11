@@ -1,12 +1,9 @@
 import { useSeoMeta } from '@unhead/react';
 import {
   Podcast,
-  Bitcoin,
   Video,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { DonateDialog } from '@/components/DonateDialog';
-import { TopSupporters } from '@/components/TopSupporters';
 
 const SHOW_START_DATE = new Date('2018-08-27T00:00:00Z');
 
@@ -31,7 +28,6 @@ function getElapsedYearsAndMonths(startDate: Date, now: Date = new Date()) {
 
 const LINKS = {
   podcast: 'https://www.fountain.fm/show/VDaMppQRUBZioj2XkaLn',
-  nostrFeed: 'https://primal.net/rhr',
   thomasX: 'https://x.com/tpacchia',
   martyX: 'https://x.com/martybent',
   stream: 'https://rhr.tv/stream',
@@ -43,7 +39,7 @@ function HeroSection() {
   const { years, months } = getElapsedYearsAndMonths(SHOW_START_DATE);
 
   return (
-    <section className="relative flex flex-col items-center justify-center px-6 py-20 sm:py-28 lg:py-32">
+    <section className="relative flex flex-1 flex-col items-center justify-center px-6 py-20 sm:py-28 lg:py-32">
       <div className="relative z-10 flex w-full max-w-2xl flex-col items-center text-center">
         {/* Small label */}
         <div className="animate-fade-in-up mb-10 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.25em] text-muted-foreground/70">
@@ -109,16 +105,17 @@ function HeroSection() {
         </div>
 
         {/* Primary actions */}
-        <div className="animate-fade-in-up animation-delay-400 mb-10 flex w-full flex-col items-center justify-center gap-3 sm:flex-row">
-          <DonateDialog>
-            <Button
-              size="lg"
-              className="h-11 w-auto rounded-none bg-[hsl(var(--accent))] px-7 text-sm font-medium text-[hsl(var(--accent-foreground))] transition-colors hover:bg-[hsl(var(--accent))]/90"
-            >
-              <Bitcoin className="mr-2 h-4 w-4" strokeWidth={1.75} />
-              Support with Bitcoin
-            </Button>
-          </DonateDialog>
+        <div className="animate-fade-in-up animation-delay-400 flex w-full flex-col items-center justify-center gap-3 sm:flex-row">
+          <Button
+            asChild
+            size="lg"
+            className="h-11 w-auto rounded-none border border-[hsl(var(--accent))] bg-[hsl(var(--accent))] px-7 text-sm font-medium text-[hsl(var(--accent-foreground))] transition-colors hover:bg-[hsl(var(--accent))]/90"
+          >
+            <a href={LINKS.youtube} target="_blank" rel="noopener noreferrer">
+              <Video className="mr-2 h-4 w-4" strokeWidth={1.75} />
+              YouTube
+            </a>
+          </Button>
           <Button
             asChild
             size="lg"
@@ -130,40 +127,14 @@ function HeroSection() {
             </a>
           </Button>
         </div>
-
-        {/* Top supporters */}
-        <div className="animate-fade-in-up animation-delay-500 mb-10 w-full">
-          <TopSupporters />
-        </div>
-
-        <QuickLinks />
       </div>
     </section>
   );
 }
 
-function QuickLinks() {
-  return (
-    <div className="animate-fade-in-up animation-delay-500 flex w-full items-center justify-center">
-      <a
-        href={LINKS.youtube}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group inline-flex h-11 items-center gap-2.5 rounded-none border border-[hsl(var(--accent))] bg-[hsl(var(--accent))] px-7 text-sm font-medium text-[hsl(var(--accent-foreground))] transition-all duration-200 hover:bg-[hsl(var(--accent))]/90"
-      >
-        <Video
-          className="h-4 w-4 text-[hsl(var(--accent-foreground))]"
-          strokeWidth={1.75}
-        />
-        YouTube
-      </a>
-    </div>
-  );
-}
-
 function Footer() {
   return (
-    <footer className="mt-16 border-t border-border/60 px-6 py-10">
+    <footer className="border-t border-border/60 px-6 py-10">
       <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
         <div className="flex items-center gap-3">
           <img
@@ -184,14 +155,6 @@ function Footer() {
             Podcast
           </a>
           <a
-            href={LINKS.nostrFeed}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
-          >
-            Nostr
-          </a>
-          <a
             href={LINKS.youtube}
             target="_blank"
             rel="noopener noreferrer"
@@ -199,11 +162,6 @@ function Footer() {
           >
             YouTube
           </a>
-          <DonateDialog className="inline">
-            <button className="cursor-pointer transition-colors hover:text-foreground">
-              Donate
-            </button>
-          </DonateDialog>
         </nav>
 
         <div className="text-[11px] text-muted-foreground/50">
@@ -243,7 +201,7 @@ const Index = () => {
   });
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <HeroSection />
       <Footer />
     </div>
