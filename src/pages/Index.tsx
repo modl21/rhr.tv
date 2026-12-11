@@ -1,5 +1,6 @@
 import { useSeoMeta } from '@unhead/react';
 import {
+  KeyRound,
   Podcast,
   Video,
 } from 'lucide-react';
@@ -30,6 +31,7 @@ const LINKS = {
   podcast: 'https://www.fountain.fm/show/VDaMppQRUBZioj2XkaLn',
   thomasX: 'https://x.com/tpacchia',
   martyX: 'https://x.com/martybent',
+  pubkey: 'https://pubkey.com',
   stream: 'https://rhr.tv/stream',
   youtube: 'https://www.youtube.com/@TFTC/',
   logo: '/rhrb.webp',
@@ -109,7 +111,7 @@ function HeroSection() {
           <Button
             asChild
             size="lg"
-            className="h-11 w-auto rounded-none border border-[hsl(var(--accent))] bg-[hsl(var(--accent))] px-7 text-sm font-medium text-[hsl(var(--accent-foreground))] transition-colors hover:bg-[hsl(var(--accent))]/90"
+            className="h-11 w-auto rounded-none border border-[hsl(var(--accent))] bg-[hsl(var(--accent))] px-7 text-xs font-medium uppercase tracking-[0.12em] text-[hsl(var(--accent-foreground))] transition-colors hover:bg-[hsl(var(--accent))]/90"
           >
             <a href={LINKS.youtube} target="_blank" rel="noopener noreferrer">
               <Video className="mr-2 h-4 w-4" strokeWidth={1.75} />
@@ -119,11 +121,25 @@ function HeroSection() {
           <Button
             asChild
             size="lg"
-            className="h-11 w-auto rounded-none border border-white bg-white px-7 text-sm font-medium text-black transition-colors hover:bg-white/90 hover:text-black"
+            className="h-11 w-auto rounded-none border border-white bg-white px-7 text-xs font-medium uppercase tracking-[0.12em] text-black transition-colors hover:bg-white/90 hover:text-black"
           >
             <a href={LINKS.podcast} target="_blank" rel="noopener noreferrer">
               <Podcast className="mr-2 h-4 w-4" strokeWidth={1.75} />
               Podcast
+            </a>
+          </Button>
+        </div>
+
+        {/* PubKey button */}
+        <div className="animate-fade-in-up animation-delay-500 mt-3 flex items-center justify-center">
+          <Button
+            asChild
+            size="lg"
+            className="h-11 w-auto rounded-none border border-[hsl(var(--accent))] bg-black px-7 text-xs font-medium uppercase tracking-[0.12em] text-[hsl(var(--accent))] transition-colors hover:bg-[hsl(var(--accent))]/10 hover:text-[hsl(var(--accent))]"
+          >
+            <a href={LINKS.pubkey} target="_blank" rel="noopener noreferrer">
+              <KeyRound className="mr-2 h-4 w-4" strokeWidth={1.75} />
+              PubKey
             </a>
           </Button>
         </div>
