@@ -1,0 +1,16 @@
+{
+  "name": "Rabbit Hole Recap",
+  "short_name": "RHR",
+  "description": "Weekly Bitcoin & freedom tech podcast since 2018. Hosted by Thomas Paccia & Marty Bent.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "720x720",
+      "type": "image/png"
+    }
+  ]
+}

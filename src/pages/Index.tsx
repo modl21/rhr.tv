@@ -224,16 +224,22 @@ function Footer() {
 
 const Index = () => {
   useSeoMeta({
-    title: 'RHR — Rabbit Hole Recap',
-    description: 'This Week in Bitcoin and Freedom Tech with Thomas Paccia and Marty Bent.',
-    ogTitle: 'RHR — Rabbit Hole Recap',
-    ogDescription: 'This Week in Bitcoin and Freedom Tech with Thomas Paccia and Marty Bent.',
-    ogImage: 'https://rhr.tv/rhrb.webp',
+    title: 'Rabbit Hole Recap — Bitcoin & Freedom Tech, Weekly',
+    description: 'Weekly Bitcoin & freedom tech podcast since 2018. Hosted by Thomas Paccia & Marty Bent.',
+    ogSiteName: 'Rabbit Hole Recap',
+    ogUrl: 'https://rhr.tv/',
+    ogTitle: 'Rabbit Hole Recap — Bitcoin & Freedom Tech, Weekly',
+    ogDescription: 'Weekly Bitcoin & freedom tech podcast since 2018. Hosted by Thomas Paccia & Marty Bent.',
+    ogImage: 'https://rhr.tv/og-image.png',
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    ogImageAlt: 'Rabbit Hole Recap — Bitcoin & freedom tech, weekly. Hosted by Thomas Paccia & Marty Bent.',
     ogType: 'website',
     twitterCard: 'summary_large_image',
-    twitterTitle: 'RHR — Rabbit Hole Recap',
-    twitterDescription: 'This Week in Bitcoin and Freedom Tech with Thomas Paccia and Marty Bent.',
-    twitterImage: 'https://rhr.tv/rhrb.webp',
+    twitterTitle: 'Rabbit Hole Recap — Bitcoin & Freedom Tech, Weekly',
+    twitterDescription: 'Weekly Bitcoin & freedom tech podcast since 2018. Hosted by Thomas Paccia & Marty Bent.',
+    twitterImage: 'https://rhr.tv/og-image.png',
+    twitterImageAlt: 'Rabbit Hole Recap — Bitcoin & freedom tech, weekly. Hosted by Thomas Paccia & Marty Bent.',
   });
 
   return (
