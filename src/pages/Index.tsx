@@ -123,7 +123,7 @@ function HeroSection() {
           >
             <a href={LINKS.podcast} target="_blank" rel="noopener noreferrer">
               <Podcast className="mr-2 h-4 w-4" strokeWidth={1.75} />
-              Listen to podcast
+              Podcast
             </a>
           </Button>
         </div>
