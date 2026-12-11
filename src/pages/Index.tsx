@@ -2,12 +2,32 @@ import { useSeoMeta } from '@unhead/react';
 import {
   Podcast,
   Bitcoin,
-  Radio,
   Video,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DonateDialog } from '@/components/DonateDialog';
 import { TopSupporters } from '@/components/TopSupporters';
+
+const SHOW_START_DATE = new Date('2018-08-27T00:00:00Z');
+
+function getElapsedYearsAndMonths(startDate: Date, now: Date = new Date()) {
+  let years = now.getUTCFullYear() - startDate.getUTCFullYear();
+  let months = now.getUTCMonth() - startDate.getUTCMonth();
+
+  if (now.getUTCDate() < startDate.getUTCDate()) {
+    months -= 1;
+  }
+
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  return {
+    years: Math.max(0, years),
+    months: Math.max(0, months),
+  };
+}
 
 const LINKS = {
   podcast: 'https://www.fountain.fm/show/VDaMppQRUBZioj2XkaLn',
@@ -20,11 +40,7 @@ const LINKS = {
 };
 
 function HeroSection() {
-  const streakPausedAt = new Date('2026-08-03T00:00:00Z');
-  const weeks = Math.floor(
-    (streakPausedAt.getTime() - new Date('2018-08-27T00:00:00Z').getTime()) / (7 * 24 * 60 * 60 * 1000)
-  );
-  const years = (weeks / 52.1775).toFixed(1);
+  const { years, months } = getElapsedYearsAndMonths(SHOW_START_DATE);
 
   return (
     <section className="relative flex flex-col items-center justify-center px-6 py-20 sm:py-28 lg:py-32">
@@ -74,13 +90,22 @@ function HeroSection() {
           .
         </p>
 
-        {/* Streak badge */}
+        {/* Running time badge */}
         <div className="animate-fade-in-up animation-delay-400 mb-10 inline-flex items-center gap-2 rounded-none border border-[hsl(var(--accent))]/50 bg-card/60 px-3.5 py-1.5 text-xs tracking-wide text-[hsl(var(--accent))] backdrop-blur">
-          <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/60" />
-          <div className="flex flex-col items-center leading-tight">
-            <span><span className="font-bold tabular-nums">{weeks}</span> weeks in a row</span>
-            <span className="text-[10px] text-[hsl(var(--accent))]/70"><span className="font-bold tabular-nums">{years}</span> years</span>
-          </div>
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[hsl(var(--accent))] opacity-60" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[hsl(var(--accent))]" />
+          </span>
+          <span>
+            <span className="font-bold tabular-nums">{years}</span>{' '}
+            {years === 1 ? 'year' : 'years'}
+            {months > 0 && (
+              <>
+                , <span className="font-bold tabular-nums">{months}</span>{' '}
+                {months === 1 ? 'month' : 'months'}
+              </>
+            )}
+          </span>
         </div>
 
         {/* Primary actions */}
@@ -118,36 +143,20 @@ function HeroSection() {
 }
 
 function QuickLinks() {
-  const links = [
-    { label: 'Nostr', href: LINKS.nostrFeed, icon: Radio, gold: true },
-    { label: 'YouTube', href: LINKS.youtube, icon: Video },
-  ];
-
   return (
-    <div className="animate-fade-in-up animation-delay-500 flex w-full items-center justify-center gap-2 sm:gap-3">
-      {links.map((link) => (
-        <a
-          key={link.label}
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={
-            link.gold
-              ? "group inline-flex items-center gap-2 rounded-none border border-[hsl(var(--accent))] bg-[hsl(var(--accent))] px-4 py-2 text-xs font-medium text-[hsl(var(--accent-foreground))] transition-all duration-200 hover:bg-[hsl(var(--accent))]/90"
-              : "group inline-flex items-center gap-2 rounded-none border border-border bg-card/40 px-4 py-2 text-xs font-medium text-muted-foreground transition-all duration-200 hover:border-border/80 hover:bg-card hover:text-foreground"
-          }
-        >
-          <link.icon
-            className={
-              link.gold
-                ? "h-3.5 w-3.5 text-[hsl(var(--accent-foreground))]"
-                : "h-3.5 w-3.5 text-muted-foreground/60 transition-colors group-hover:text-[hsl(var(--accent))]"
-            }
-            strokeWidth={1.75}
-          />
-          {link.label}
-        </a>
-      ))}
+    <div className="animate-fade-in-up animation-delay-500 flex w-full items-center justify-center">
+      <a
+        href={LINKS.youtube}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group inline-flex h-11 items-center gap-2.5 rounded-none border border-[hsl(var(--accent))] bg-[hsl(var(--accent))] px-7 text-sm font-medium text-[hsl(var(--accent-foreground))] transition-all duration-200 hover:bg-[hsl(var(--accent))]/90"
+      >
+        <Video
+          className="h-4 w-4 text-[hsl(var(--accent-foreground))]"
+          strokeWidth={1.75}
+        />
+        YouTube
+      </a>
     </div>
   );
 }
